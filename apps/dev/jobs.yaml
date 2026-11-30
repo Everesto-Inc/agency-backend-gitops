@@ -58,7 +58,7 @@ spec:
       containers:
         - name: job
           image: ghcr.io/everesto-inc/agency-edge-gateway
-          command: ["python", "-m", "edge_gateway.cli", "create-service-user", "$(EVAL_USER_EMAIL)"]
+          command: ["python", "-m", "agency_edge_gateway.cli", "create-service-user", "$(EVAL_USER_EMAIL)"]
           env:
             - { name: ENVIRONMENT, value: "dev" }
             - { name: HOME, value: "/tmp" }
@@ -96,7 +96,7 @@ spec:
       containers:
         - name: job
           image: ghcr.io/everesto-inc/agency-edge-gateway
-          command: ["sh", "-c", "set -e; done_=''; for i in 1 2 3 4 5 6 7 8 9; do eval \"e=\\${ADMIN${i}_EMAIL:-}\"; eval \"p=\\${ADMIN${i}_PASSWORD:-}\"; [ -n \"$e\" ] || continue; ADMIN_PASSWORD=\"$p\" python -m edge_gateway.cli create-admin \"$e\"; done_=\"$done_ $i\"; done; echo \"admin slots checked:${done_:- none}\""]
+          command: ["sh", "-c", "set -e; done_=''; for i in 1 2 3 4 5 6 7 8 9; do eval \"e=\\${ADMIN${i}_EMAIL:-}\"; eval \"p=\\${ADMIN${i}_PASSWORD:-}\"; [ -n \"$e\" ] || continue; ADMIN_PASSWORD=\"$p\" python -m agency_edge_gateway.cli create-admin \"$e\"; done_=\"$done_ $i\"; done; echo \"admin slots checked:${done_:- none}\""]
           env:
             - { name: ENVIRONMENT, value: "dev" }
             - { name: HOME, value: "/tmp" }

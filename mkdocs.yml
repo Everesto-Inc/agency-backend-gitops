@@ -1,3 +1,23 @@
-site_name: agency-backend-gitops
-nav: [{ Runbook: index.md }]
-plugins: [techdocs-core]
+site_name: agency-backend — deployment (CD)
+site_description: How agency-backend runs on the K3s cluster — workloads, jobs, secrets, URLs, data, monitoring, operations
+repo_url: https://github.com/Everesto-Inc/agency-backend-gitops
+edit_uri: edit/main/docs/
+nav:
+  - Overview: index.md
+  - Workloads: workloads.md
+  - Jobs & schedules: jobs.md
+  - Secrets (Infisical → ESO): secrets.md
+  - Live URLs & networking: networking.md
+  - Data services: data.md
+  - Monitoring (Grafana, alerts): monitoring.md
+  - Deploy, rollback & troubleshooting: operations.md
+  - Platform guardrails: platform.md
+plugins:
+  - techdocs-core
+markdown_extensions:
+  - admonition
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
